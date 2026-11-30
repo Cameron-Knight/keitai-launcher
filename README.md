@@ -1,4 +1,4 @@
-# Keitai Launcher for the CAT S22 Flip
+# Keitai Launcher (CAT S22 Flip + Pixel / GrapheneOS)
 
 A home-screen replacement that makes the S22 feel like a 2000s docomo FOMA phone. It has a standby screen with a big clock, a 3×4 main menu you open with the centre key, numbered sub-menus, and keypad shortcuts everywhere.
 The phone's UI stays in English. Only the outer screen is in Japanese.
@@ -65,6 +65,16 @@ To check on your phone, go to **Menu → 9 Settings → Outer Screen Check**. Th
 - shows the key code of any key you press, so you can remap keys if a soft key doesn't respond
 
 If it says NOT FOUND, CAT's firmware is drawing the outer screen itself. No normal app can replace it then, and changing it would need root or firmware work.
+
+## On a touch phone (Pixel 8 / GrapheneOS)
+
+The same APK works here and adjusts itself to the phone:
+- **Standby:** a bigger clock. Swipe up or tap **MENU** to open the menu. The right soft key becomes **Dial**.
+- **Menu:** you tap the icons. On a tall screen the 3×4 grid keeps the same shape as on the flip phone and sits in the middle of the screen.
+- **Lock screen clock:** whenever you lock the phone, the Japanese idle screen goes up over the lock screen (the same face as the S22's outer screen, scaled up). Tap it to get the normal PIN or fingerprint prompt. Alarms and incoming calls still show on top of it. The clock drifts slightly every minute so the OLED doesn't burn in.
+  - It's on by default on phones without an outer screen. Turn it on or off in **Menu → 9 Settings → Lock Screen Clock**.
+  - It can't replace the Always-on Display (screen fully off). No app can.
+  - It only works while Keitai is your Home app.
 
 ## Customising
 

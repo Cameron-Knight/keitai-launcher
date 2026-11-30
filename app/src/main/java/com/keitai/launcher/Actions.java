@@ -51,6 +51,14 @@ final class Actions {
             case "home":       start(a, new Intent(Settings.ACTION_HOME_SETTINGS)); break;
             case "diag":       start(a, new Intent(a, DiagnosticsActivity.class)); break;
             case "torch":      Torch.toggle(a); break;
+            case "dial":       start(a, new Intent(Intent.ACTION_DIAL)); break;
+            case "idle": {
+                boolean on = !Prefs.idleEnabled(a);
+                Prefs.setIdle(a, on);
+                toast(a, on ? "Lock screen clock ON — lock the phone to see it" : "Lock screen clock OFF");
+                a.recreate();
+                break;
+            }
             case "theme":
                 Prefs.setTheme(a, (Palette.index(a) + 1) % Palette.ALL.length);
                 a.recreate();

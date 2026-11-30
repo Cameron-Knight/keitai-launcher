@@ -79,6 +79,7 @@ final class Menus {
                 break;
             case "settings":
                 l.add(new Entry("Menu Color: " + Palette.get(c).name, "theme"));
+                l.add(new Entry("Lock Screen Clock: " + (Prefs.idleEnabled(c) ? "On" : "Off"), "idle"));
                 l.add(new Entry("Sound / Manner Mode", "sound"));
                 l.add(new Entry("Wi-Fi", "wifi"));
                 l.add(new Entry("Phone Settings", "settings"));

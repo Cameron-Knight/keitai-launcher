@@ -20,18 +20,25 @@
         android:textStyle="bold"
         android:singleLine="true" />
 
-    <GridView
-        android:id="@+id/grid"
+    <FrameLayout
+        android:id="@+id/grid_box"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:numColumns="3"
-        android:stretchMode="columnWidth"
-        android:verticalSpacing="0dp"
-        android:horizontalSpacing="0dp"
-        android:padding="2dp"
-        android:scrollbars="none"
-        android:drawSelectorOnTop="false" />
+        android:layout_weight="1">
+
+        <GridView
+            android:id="@+id/grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_vertical"
+            android:numColumns="3"
+            android:stretchMode="columnWidth"
+            android:verticalSpacing="0dp"
+            android:horizontalSpacing="0dp"
+            android:padding="2dp"
+            android:scrollbars="none"
+            android:drawSelectorOnTop="false" />
+    </FrameLayout>
 
     <include layout="@layout/soft_bar" />
 </LinearLayout>

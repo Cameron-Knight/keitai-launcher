@@ -15,6 +15,7 @@ import android.widget.TextView;
 public class MenuActivity extends KeitaiActivity {
     private GridView grid;
     private TextView header;
+    private int cellH;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -32,7 +33,19 @@ public class MenuActivity extends KeitaiActivity {
             @Override public void onNothingSelected(AdapterView<?> p) { header.setText("MENU"); }
         });
         grid.setOnItemClickListener((p, v, pos, id) -> Actions.run(this, Menus.MAIN[pos].action));
-        grid.post(adapter::notifyDataSetChanged);   // re-measure cells once the grid has a height
+        cellH = (int) (80 * dp);
+        final View box = findViewById(R.id.grid_box);
+        box.post(() -> {
+            // Rows fill the space on the S22; on tall screens cap them so the grid keeps
+            // keitai proportions and sits centred instead of stretching.
+            int avail = box.getHeight() - grid.getPaddingTop() - grid.getPaddingBottom();
+            int colW = box.getWidth() / 3;
+            cellH = Math.max((int) (60 * dp), Math.min(avail / 4, (int) (colW * 1.15f)));
+            ViewGroup.LayoutParams lp = grid.getLayoutParams();
+            lp.height = cellH * 4 + grid.getPaddingTop() + grid.getPaddingBottom();
+            grid.setLayoutParams(lp);
+            adapter.notifyDataSetChanged();
+        });
         grid.requestFocus();
         grid.setSelection(0);
         showHeader(0);
@@ -65,9 +78,15 @@ public class MenuActivity extends KeitaiActivity {
 
         @Override public View getView(int pos, View v, ViewGroup parent) {
             if (v == null) v = getLayoutInflater().inflate(R.layout.item_menu, parent, false);
-            int avail = grid.getHeight() - grid.getPaddingTop() - grid.getPaddingBottom();
-            int h = avail > 0 ? avail / 4 : (int) (80 * dp);
-            v.setLayoutParams(new AbsListView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h));
+            v.setLayoutParams(new AbsListView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cellH));
+
+            int chip = Math.max((int) (46 * dp), Math.min((int) (cellH * 0.52f), (int) (74 * dp)));
+            View chipView = v.findViewById(R.id.chip);
+            chipView.getLayoutParams().width = chip;
+            chipView.getLayoutParams().height = chip;
+            View wrap = (View) chipView.getParent();
+            wrap.getLayoutParams().width = chip + (int) (12 * dp);
+            wrap.getLayoutParams().height = chip + (int) (8 * dp);
 
             Menus.Item it = Menus.MAIN[pos];
             ((IconChipView) v.findViewById(R.id.chip)).set(it.color, it.icon);
@@ -83,6 +102,7 @@ public class MenuActivity extends KeitaiActivity {
             TextView label = v.findViewById(R.id.label);
             label.setText(it.label);
             label.setTextColor(pal.text);
+            label.setTextSize(cellH > 120 * dp ? 14 : 12);
             return v;
         }
     }
