@@ -2,9 +2,6 @@ package com.keitai.launcher;
 
 import android.hardware.display.DisplayManager;
 import android.os.Bundle;
-import android.util.TypedValue;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
 import android.view.Display;
 import android.view.KeyEvent;
 import android.view.View;
@@ -16,8 +13,6 @@ import android.widget.TextView;
 public class MainActivity extends KeitaiActivity {
     private DisplayManager dm;
     private OuterPresentation outer;
-    private boolean keypad;
-    private GestureDetector swipe;
 
     private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
         @Override public void onDisplayAdded(int id) { updateOuter(); }
@@ -60,24 +55,7 @@ public class MainActivity extends KeitaiActivity {
         }
 
         applyChrome(null, true);
-        keypad = Device.hasKeypad(this);
-        // Flip phone: keypad dials directly. Touch phone: right soft key opens the dialer.
-        setSoftKeys("Mail", "MENU", keypad ? "Contacts" : "Dial");
-
-        if (Device.isTall(this)) {
-            TextClock date = findViewById(R.id.date);
-            TextClock clock = findViewById(R.id.clock);
-            date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
-            clock.setTextSize(TypedValue.COMPLEX_UNIT_SP, 108);
-            ((android.widget.LinearLayout.LayoutParams) date.getLayoutParams()).topMargin = (int) (90 * dp);
-        }
-
-        swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
-            @Override public boolean onFling(MotionEvent e1, MotionEvent e2, float vx, float vy) {
-                if (vy < -900 && Math.abs(vy) > Math.abs(vx)) { openMenu(); return true; }
-                return false;
-            }
-        });
+        setSoftKeys("Mail", "MENU", "Contacts");
 
         dm = getSystemService(DisplayManager.class);
         dm.registerDisplayListener(displayListener, null);
@@ -142,13 +120,7 @@ public class MainActivity extends KeitaiActivity {
 
     @Override protected void onSoftLeft() { Actions.run(this, "mail"); }
     @Override protected void onSoftCenter() { openMenu(); }
-    @Override protected void onSoftRight() { Actions.run(this, keypad ? "contacts" : "dial"); }
-
-    /** Swipe up anywhere on standby opens the menu (touch phones). */
-    @Override public boolean dispatchTouchEvent(MotionEvent e) {
-        if (swipe != null && swipe.onTouchEvent(e)) return true;
-        return super.dispatchTouchEvent(e);
-    }
+    @Override protected void onSoftRight() { Actions.run(this, "contacts"); }
 
     @Override public void onBackPressed() { /* home screen: nowhere to go back to */ }
 
