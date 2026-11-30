@@ -17,8 +17,29 @@ public class MainActivity extends KeitaiActivity {
     private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
         @Override public void onDisplayAdded(int id) { updateOuter(); }
         @Override public void onDisplayRemoved(int id) { updateOuter(); }
-        @Override public void onDisplayChanged(int id) {}
+        @Override public void onDisplayChanged(int id) { scheduleOuterCheck(300); }
     };
+
+    /**
+     * Presentation cancels itself whenever its display changes (brightness, power state,
+     * metrics), and CAT's firmware then takes the outer screen back. This watchdog notices
+     * and puts the Japanese screen back. It keeps running while other apps are open.
+     */
+    private final Runnable outerWatchdog = new Runnable() {
+        @Override public void run() {
+            updateOuter();
+            getWindow().getDecorView().removeCallbacks(this);
+            getWindow().getDecorView().postDelayed(this, 3_000);
+        }
+    };
+
+    private final Runnable outerCheck = this::updateOuter;
+
+    private void scheduleOuterCheck(long delayMs) {
+        View v = getWindow().getDecorView();
+        v.removeCallbacks(outerCheck);
+        v.postDelayed(outerCheck, delayMs);
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -39,6 +60,7 @@ public class MainActivity extends KeitaiActivity {
         dm = getSystemService(DisplayManager.class);
         dm.registerDisplayListener(displayListener, null);
         updateOuter();
+        getWindow().getDecorView().postDelayed(outerWatchdog, 3_000);
     }
 
     @Override protected void onResume() {
@@ -50,6 +72,9 @@ public class MainActivity extends KeitaiActivity {
     }
 
     @Override protected void onDestroy() {
+        View v = getWindow().getDecorView();
+        v.removeCallbacks(outerWatchdog);
+        v.removeCallbacks(outerCheck);
         dm.unregisterDisplayListener(displayListener);
         if (outer != null) outer.dismiss();
         super.onDestroy();
@@ -68,15 +93,21 @@ public class MainActivity extends KeitaiActivity {
     private void updateOuter() {
         if (isFinishing() || isDestroyed()) return;
         Display d = findOuter(dm);
+        if (outer != null && !outer.isShowing()) outer = null;   // cancelled by the system
         if (outer != null && (d == null || outer.getDisplay().getDisplayId() != d.getDisplayId())) {
             outer.dismiss();
             outer = null;
         }
         if (d != null && outer == null) {
-            outer = new OuterPresentation(this, d);
+            final OuterPresentation p = new OuterPresentation(this, d);
+            p.setOnDismissListener(di -> {
+                if (outer == p) outer = null;
+                scheduleOuterCheck(500);
+            });
+            outer = p;
             try {
-                outer.show();
-            } catch (WindowManager.InvalidDisplayException e) {
+                p.show();
+            } catch (WindowManager.InvalidDisplayException | WindowManager.BadTokenException e) {
                 outer = null;
             }
         }
