@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <FrameLayout
+        android:layout_width="58dp"
+        android:layout_height="54dp">
+
+        <com.keitai.launcher.IconChipView
+            android:id="@+id/chip"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_gravity="bottom|center_horizontal" />
+
+        <TextView
+            android:id="@+id/num"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_gravity="top|left"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textSize="12sp"
+        android:singleLine="true" />
+</LinearLayout>

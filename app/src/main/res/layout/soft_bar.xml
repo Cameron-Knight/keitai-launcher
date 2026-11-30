@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/soft_bar"
+    android:layout_width="match_parent"
+    android:layout_height="34dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp">
+
+    <TextView android:id="@+id/soft_left"
+        android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1"
+        android:layout_marginRight="3dp"
+        android:gravity="center" android:textSize="13sp" android:singleLine="true" />
+
+    <TextView android:id="@+id/soft_center"
+        android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1"
+        android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+        android:gravity="center" android:textSize="13sp" android:textStyle="bold" android:singleLine="true" />
+
+    <TextView android:id="@+id/soft_right"
+        android:layout_width="0dp" android:layout_height="26dp" android:layout_weight="1"
+        android:layout_marginLeft="3dp"
+        android:gravity="center" android:textSize="13sp" android:singleLine="true" />
+</LinearLayout>

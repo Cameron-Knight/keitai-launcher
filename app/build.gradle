@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.keitai.launcher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.keitai.launcher'
+        minSdk 30          // CAT S22 Flip ships Android 11 (Go edition)
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig signingConfigs.debug   // sideload-friendly; swap for your own key if you publish
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No dependencies on purpose: plain framework views keep RAM use tiny on Android Go.
